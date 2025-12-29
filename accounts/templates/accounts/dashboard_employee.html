@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+        }
+        .container {
+            width: 80%;
+            margin: 40px auto;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logout {
+            color: red;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        table th {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <!-- Header -->
+    <div class="card header">
+        <h2>Welcome, {{ request.user.username }}</h2>
+        <a href="{% url 'login' %}" class="logout">Logout</a>
+    </div>
+
+    <!-- Profile Info -->
+    <div class="card">
+        <h3>Your Profile</h3>
+        <p><strong>Username:</strong> {{ request.user.username }}</p>
+        <p><strong>Email:</strong> {{ request.user.email }}</p>
+        <p><strong>Role:</strong> {{ request.user.role|title }}</p>
+    </div>
+
+    <!-- Payroll Section -->
+    <div class="card">
+        <h3>Your Payroll Details</h3>
+
+        {% if payrolls %}
+        <table>
+            <tr>
+                <th>Month</th>
+                <th>Basic Salary</th>
+                <th>HRA</th>
+                <th>Deductions</th>
+                <th>Net Salary</th>
+            </tr>
+
+            {% for payroll in payrolls %}
+            <tr>
+                <td>{{ payroll.month }}</td>
+                <td>{{ payroll.basic_salary }}</td>
+                <td>{{ payroll.hra }}</td>
+                <td>{{ payroll.deductions }}</td>
+                <td><strong>{{ payroll.net_salary }}</strong></td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p>No payroll records available.</p>
+        {% endif %}
+    </div>
+
+</div>
+</body>
+</html>
